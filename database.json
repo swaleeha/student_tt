@@ -1,0 +1,366 @@
+﻿{
+    "users":  [
+                  {
+                      "id":  "stu_0acd96e9a075",
+                      "name":  "qwrt",
+                      "email":  "wert@gmail.com",
+                      "passwordHash":  "17bcc58dc36b9819fe2f5e4de301e2d8d64394d9f6433eb60a62317a531e58de",
+                      "passwordSalt":  "03bfe384f34c2ddd1283c95c8c06e7aa",
+                      "hashAlgo":  "pbkdf2-sha256",
+                      "role":  "student",
+                      "department":  "rtyu",
+                      "semester":  "3rd Sem",
+                      "sectionCode":  "W-C3",
+                      "employeeId":  "",
+                      "createdAt":  "2026-12-23T07:12:20.9878550Z"
+                  },
+                  {
+                      "id":  "tch_ccf8e346bab1",
+                      "name":  "qwrt",
+                      "email":  "werrtyt@gmail.com",
+                      "passwordHash":  "1403e8c9f6acb2e40462050f70e0796f32c2e24b19f761bf18eb73314c2b3417",
+                      "passwordSalt":  "703f8baf3f03a0ea132cff9cffde7851",
+                      "hashAlgo":  "pbkdf2-sha256",
+                      "role":  "teacher",
+                      "department":  "rtyu",
+                      "semester":  "",
+                      "sectionCode":  "W-C3",
+                      "employeeId":  "12345",
+                      "createdAt":  "2026-12-23T07:13:40.4299038Z"
+                  },
+                  {
+                      "id":  "stu_7f38d6dc349a",
+                      "name":  "Swati B",
+                      "email":  "anikavinuta2007@gmail.com",
+                      "passwordHash":  "bcd68d736adc69b5b2485b7e15e16414092fc968fdb3d7a4f34b5375f084585e",
+                      "passwordSalt":  "71181429c74b441a481b6b6c56587416",
+                      "hashAlgo":  "pbkdf2-sha256",
+                      "role":  "student",
+                      "department":  "ISE",
+                      "semester":  "1st Sem",
+                      "sectionCode":  "ISE F",
+                      "employeeId":  "",
+                      "createdAt":  "2026-12-23T07:25:08.4549081Z"
+                  },
+                  {
+                      "id":  "stu_2aa03d259f5b",
+                      "name":  "Swaleeha Pattanakudi",
+                      "email":  "swaleeha130708@gmail.com",
+                      "passwordHash":  "be032408158df77322ebf727a0798ada7be95900c9605157afffdf0e9aa94796",
+                      "passwordSalt":  "5f3feb6aeb6065e238fbf4af9b9e86e0",
+                      "hashAlgo":  "pbkdf2-sha256",
+                      "role":  "student",
+                      "department":  "ISE",
+                      "semester":  "1st Sem",
+                      "sectionCode":  "F",
+                      "employeeId":  "",
+                      "createdAt":  "2026-12-23T07:25:13.0967170Z"
+                  },
+                  {
+                      "id":  "stu_9052a5f180a5",
+                      "name":  "Swarasya J",
+                      "email":  "swarasyaj@gmail.com",
+                      "passwordHash":  "ddd0d12e3899f17d8fe4888c663917f45ca889f6874bfa47b3883b781e6220d8",
+                      "passwordSalt":  "7dac31573df3455cb8c8c88d225d5339",
+                      "hashAlgo":  "pbkdf2-sha256",
+                      "role":  "student",
+                      "department":  "Ise",
+                      "semester":  "1st Sem",
+                      "sectionCode":  "ISE-F",
+                      "employeeId":  "",
+                      "createdAt":  "2026-12-23T07:25:14.3469724Z"
+                  },
+                  {
+                      "id":  "stu_adf838510840",
+                      "name":  "Sushmita jadhav",
+                      "email":  "sushmitajadhav894@gmail.com",
+                      "passwordHash":  "74e8e291e8a02d398450ff1755b220cb6edbc859b180b5718f674cea35fa5a48",
+                      "passwordSalt":  "3342fdd79852ccde464033f817566a97",
+                      "hashAlgo":  "pbkdf2-sha256",
+                      "role":  "student",
+                      "department":  "ISE",
+                      "semester":  "1st Sem",
+                      "sectionCode":  "F",
+                      "employeeId":  "",
+                      "createdAt":  "2026-12-23T07:25:15.6034958Z"
+                  },
+                  {
+                      "id":  "stu_b95880301186",
+                      "name":  "Swarupa",
+                      "email":  "badamiswarupa@gmail.com",
+                      "passwordHash":  "2c197fc57ba30954d7e10d53871ccde8bea4051c8b2b74181d44a7b8027e931f",
+                      "passwordSalt":  "ca9ca450b26890ff0c0f6c9d7a460b21",
+                      "hashAlgo":  "pbkdf2-sha256",
+                      "role":  "student",
+                      "department":  "Ise",
+                      "semester":  "1st Sem",
+                      "sectionCode":  "1-F",
+                      "employeeId":  "",
+                      "createdAt":  "2026-12-23T07:25:49.7164157Z"
+                  },
+                  {
+                      "id":  "stu_b368df03ccae",
+                      "name":  "Sushmita Parashuram Jogur",
+                      "email":  "sushmitapj948@gmail.com",
+                      "passwordHash":  "ae5b585616f594a072b003a44c153d8ca8ea60b1c6575b3973968e15c5c67695",
+                      "passwordSalt":  "225c954217cfeb3615095f20574bc882",
+                      "hashAlgo":  "pbkdf2-sha256",
+                      "role":  "student",
+                      "department":  "Ise",
+                      "semester":  "1st Sem",
+                      "sectionCode":  "F",
+                      "employeeId":  "",
+                      "createdAt":  "2026-12-23T07:25:57.4407134Z"
+                  }
+              ],
+    "sessions":  [
+                     {
+                         "token":  "33293255feebf2f3603d62852ddefd1f4d610f7ae0d4648b",
+                         "userId":  "tch_ccf8e346bab1",
+                         "createdAt":  "2026-12-23T07:13:40.4314834Z",
+                         "expiresAt":  "2027-01-06T07:13:40.4314834Z"
+                     },
+                     {
+                         "token":  "01d7332d4bd8de7ae7b51c802635a7ee50ef2097d476a1d7",
+                         "userId":  "stu_7f38d6dc349a",
+                         "createdAt":  "2026-12-23T07:25:08.4549081Z",
+                         "expiresAt":  "2027-01-06T07:25:08.4549081Z"
+                     },
+                     {
+                         "token":  "561777e2d486498098e56944b76a0ef56a6913a5d1cdedaf",
+                         "userId":  "stu_2aa03d259f5b",
+                         "createdAt":  "2026-12-23T07:25:13.0967170Z",
+                         "expiresAt":  "2027-01-06T07:25:13.0967170Z"
+                     },
+                     {
+                         "token":  "eea0cbbf319eaa759157e93dc6f1868a0e02ce87c60bf9e7",
+                         "userId":  "stu_9052a5f180a5",
+                         "createdAt":  "2026-12-23T07:25:14.3469724Z",
+                         "expiresAt":  "2027-01-06T07:25:14.3469724Z"
+                     },
+                     {
+                         "token":  "e021a65d5fed76902cc0751926f602ebdac44d891d58797e",
+                         "userId":  "stu_adf838510840",
+                         "createdAt":  "2026-12-23T07:25:15.6078775Z",
+                         "expiresAt":  "2027-01-06T07:25:15.6078775Z"
+                     },
+                     {
+                         "token":  "c17f3c6370a1f067c60063d6e8a8c22938eb9712b2af4e40",
+                         "userId":  "stu_b95880301186",
+                         "createdAt":  "2026-12-23T07:25:49.7164157Z",
+                         "expiresAt":  "2027-01-06T07:25:49.7164157Z"
+                     },
+                     {
+                         "token":  "41848ebc1ded16dc7cbada3547707361c1e737ddb902ca89",
+                         "userId":  "stu_b368df03ccae",
+                         "createdAt":  "2026-12-23T07:25:57.4457808Z",
+                         "expiresAt":  "2027-01-06T07:25:57.4457808Z"
+                     }
+                 ],
+    "settings":  [
+                     {
+                         "userId":  "stu_0acd96e9a075",
+                         "reminderMinutes":  10,
+                         "soundEnabled":  true,
+                         "browserNotifyEnabled":  true,
+                         "taskReminderHours":  24,
+                         "autoMarkMissed":  true,
+                         "volume":  0.7,
+                         "updatedAt":  "2026-12-23T07:12:20.9972054Z"
+                     },
+                     {
+                         "userId":  "tch_ccf8e346bab1",
+                         "reminderMinutes":  10,
+                         "soundEnabled":  true,
+                         "browserNotifyEnabled":  true,
+                         "taskReminderHours":  24,
+                         "autoMarkMissed":  true,
+                         "volume":  0.7,
+                         "updatedAt":  "2026-12-23T07:13:40.4299038Z"
+                     },
+                     {
+                         "userId":  "stu_7f38d6dc349a",
+                         "reminderMinutes":  10,
+                         "soundEnabled":  true,
+                         "browserNotifyEnabled":  true,
+                         "taskReminderHours":  24,
+                         "autoMarkMissed":  true,
+                         "volume":  0.7,
+                         "updatedAt":  "2026-12-23T07:25:08.4549081Z"
+                     },
+                     {
+                         "userId":  "stu_2aa03d259f5b",
+                         "reminderMinutes":  10,
+                         "soundEnabled":  true,
+                         "browserNotifyEnabled":  true,
+                         "taskReminderHours":  24,
+                         "autoMarkMissed":  true,
+                         "volume":  0.7,
+                         "updatedAt":  "2026-12-23T07:25:13.0967170Z"
+                     },
+                     {
+                         "userId":  "stu_9052a5f180a5",
+                         "reminderMinutes":  10,
+                         "soundEnabled":  true,
+                         "browserNotifyEnabled":  true,
+                         "taskReminderHours":  24,
+                         "autoMarkMissed":  true,
+                         "volume":  0.7,
+                         "updatedAt":  "2026-12-23T07:25:14.3469724Z"
+                     },
+                     {
+                         "userId":  "stu_adf838510840",
+                         "reminderMinutes":  10,
+                         "soundEnabled":  true,
+                         "browserNotifyEnabled":  true,
+                         "taskReminderHours":  24,
+                         "autoMarkMissed":  true,
+                         "volume":  0.7,
+                         "updatedAt":  "2026-12-23T07:25:15.6068828Z"
+                     },
+                     {
+                         "userId":  "stu_b95880301186",
+                         "reminderMinutes":  10,
+                         "soundEnabled":  true,
+                         "browserNotifyEnabled":  true,
+                         "taskReminderHours":  24,
+                         "autoMarkMissed":  true,
+                         "volume":  0.7,
+                         "updatedAt":  "2026-12-23T07:25:49.7164157Z"
+                     },
+                     {
+                         "userId":  "stu_b368df03ccae",
+                         "reminderMinutes":  10,
+                         "soundEnabled":  true,
+                         "browserNotifyEnabled":  true,
+                         "taskReminderHours":  24,
+                         "autoMarkMissed":  true,
+                         "volume":  0.7,
+                         "updatedAt":  "2026-12-23T07:25:57.4457808Z"
+                     }
+                 ],
+    "lectures":  [
+
+                 ],
+    "attendanceLogs":  [
+
+                       ],
+    "tasks":  [
+
+              ],
+    "holidays":  [
+
+                 ],
+    "lectureOverrides":  [
+
+                         ],
+    "notifications":  [
+                          {
+                              "id":  "ntf_5ec8433c1e5f",
+                              "userId":  "stu_b368df03ccae",
+                              "targetSection":  "ALL",
+                              "type":  "system",
+                              "title":  "Welcome to CampusFlow, Sushmita!",
+                              "message":  "Add your lectures, upload a timetable image with OCR, and enable browser notifications to stay on track.",
+                              "refDate":  "",
+                              "readBy":  [
+
+                                         ],
+                              "createdAt":  "2026-12-23T07:25:57.4457808Z"
+                          },
+                          {
+                              "id":  "ntf_9de4bd667790",
+                              "userId":  "stu_b95880301186",
+                              "targetSection":  "ALL",
+                              "type":  "system",
+                              "title":  "Welcome to CampusFlow, Swarupa!",
+                              "message":  "Add your lectures, upload a timetable image with OCR, and enable browser notifications to stay on track.",
+                              "refDate":  "",
+                              "readBy":  [
+
+                                         ],
+                              "createdAt":  "2026-12-23T07:25:49.7214129Z"
+                          },
+                          {
+                              "id":  "ntf_76fd60360868",
+                              "userId":  "stu_adf838510840",
+                              "targetSection":  "ALL",
+                              "type":  "system",
+                              "title":  "Welcome to CampusFlow, Sushmita!",
+                              "message":  "Add your lectures, upload a timetable image with OCR, and enable browser notifications to stay on track.",
+                              "refDate":  "",
+                              "readBy":  [
+
+                                         ],
+                              "createdAt":  "2026-12-23T07:25:15.6078775Z"
+                          },
+                          {
+                              "id":  "ntf_b63caab68f2b",
+                              "userId":  "stu_9052a5f180a5",
+                              "targetSection":  "ALL",
+                              "type":  "system",
+                              "title":  "Welcome to CampusFlow, Swarasya!",
+                              "message":  "Add your lectures, upload a timetable image with OCR, and enable browser notifications to stay on track.",
+                              "refDate":  "",
+                              "readBy":  [
+
+                                         ],
+                              "createdAt":  "2026-12-23T07:25:14.3469724Z"
+                          },
+                          {
+                              "id":  "ntf_1044ddfa1c3d",
+                              "userId":  "stu_2aa03d259f5b",
+                              "targetSection":  "ALL",
+                              "type":  "system",
+                              "title":  "Welcome to CampusFlow, Swaleeha!",
+                              "message":  "Add your lectures, upload a timetable image with OCR, and enable browser notifications to stay on track.",
+                              "refDate":  "",
+                              "readBy":  [
+
+                                         ],
+                              "createdAt":  "2026-12-23T07:25:13.1017218Z"
+                          },
+                          {
+                              "id":  "ntf_07e08b356406",
+                              "userId":  "stu_7f38d6dc349a",
+                              "targetSection":  "ALL",
+                              "type":  "system",
+                              "title":  "Welcome to CampusFlow, Swati!",
+                              "message":  "Add your lectures, upload a timetable image with OCR, and enable browser notifications to stay on track.",
+                              "refDate":  "",
+                              "readBy":  [
+
+                                         ],
+                              "createdAt":  "2026-12-23T07:25:08.4600813Z"
+                          },
+                          {
+                              "id":  "ntf_f98c265718bc",
+                              "userId":  "tch_ccf8e346bab1",
+                              "targetSection":  "ALL",
+                              "type":  "system",
+                              "title":  "Welcome to CampusFlow, qwrt!",
+                              "message":  "Your teacher portal is ready. Publish class timetables, announce holidays, or reschedule lectures.",
+                              "refDate":  "",
+                              "readBy":  [
+
+                                         ],
+                              "createdAt":  "2026-12-23T07:13:40.4353377Z"
+                          },
+                          {
+                              "id":  "ntf_67cb88d929bb",
+                              "userId":  "stu_0acd96e9a075",
+                              "targetSection":  "ALL",
+                              "type":  "system",
+                              "title":  "Welcome to CampusFlow, qwrt!",
+                              "message":  "Add your lectures, upload a timetable image with OCR, and enable browser notifications to stay on track.",
+                              "refDate":  "",
+                              "readBy":  [
+
+                                         ],
+                              "createdAt":  "2026-12-23T07:12:21.0151060Z"
+                          }
+                      ],
+    "reminderStates":  [
+
+                       ]
+}

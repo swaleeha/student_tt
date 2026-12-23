@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusFlow — Student Timetable Reminder &amp; Tracker</title>
+    <meta name="description" content="Modern engineering student timetable manager, smart lecture reminder system, OCR timetable scanner, task tracker, and teacher portal." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+    <!-- ================================================================
+         AUTHENTICATION SCREEN (Student & Teacher Login / Registration)
+         ================================================================ -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-bg-orb orb-1"></div>
+        <div class="auth-bg-orb orb-2"></div>
+        <div class="auth-container">
+            <!-- Left Hero Branding Panel -->
+            <div class="auth-hero">
+                <div class="brand-row">
+                    <div class="brand-logo brand-logo-light">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                            <path d="M8 14h2v2H8zM14 14h2v2h-2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-name-light">CampusFlow</div>
+                        <div class="brand-tag-light">Engineering Timetable &amp; Productivity</div>
+                    </div>
+                </div>
+
+                <h1>Stay ahead of every lecture, lab, and deadline.</h1>
+                <p class="auth-hero-copy">
+                    A complete timetable reminder and academic tracker built for engineering college students and faculty.
+                </p>
+
+                <div class="auth-feature-list">
+                    <div class="auth-feature-item">
+                        <span class="feat-dot">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        </span>
+                        <div>
+                            <strong>Smart Lecture Reminders</strong>
+                            <span>5–30 min alerts, alarm sound, browser push &amp; snooze</span>
+                        </div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <span class="feat-dot">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        </span>
+                        <div>
+                            <strong>Timetable Image &amp; PDF OCR</strong>
+                            <span>Upload a photo, auto-extract lectures, review &amp; save</span>
+                        </div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <span class="feat-dot">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </span>
+                        <div>
+                            <strong>Live Teacher ↔ Student Sync</strong>
+                            <span>Holiday notices, cancelled &amp; rescheduled lecture alerts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-status-chip" id="server-status-chip">
+                    <span class="status-pulse"></span>
+                    <span id="server-status-text">Checking backend connection...</span>
+                </div>
+            </div>
+
+            <!-- Right Login / Registration Card -->
+            <div class="auth-card">
+                <div class="role-tabs" role="tablist" aria-label="Account role">
+                    <button type="button" class="role-tab active" data-role="student" id="tab-role-student">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                        Student
+                    </button>
+                    <button type="button" class="role-tab" data-role="teacher" id="tab-role-teacher">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h20v14H2z"></path><path d="M8 21h8M12 17v4"></path></svg>
+                        Teacher
+                    </button>
+                </div>
+
+                <div class="auth-mode-header">
+                    <h2 id="auth-form-title">Student Sign In</h2>
+                    <p id="auth-form-subtitle">Access your personal timetable, reminders, and tasks.</p>
+                </div>
+
+                <div id="auth-error" class="alert-banner alert-danger hidden" role="alert"></div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form" autocomplete="on">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" placeholder="you@college.edu" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required minlength="6" />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="btn-login-submit">
+                        Sign In to Dashboard
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form hidden" autocomplete="on">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" placeholder="e.g., Aarav Sharma" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">College Email</label>
+                        <input type="email" id="reg-email" placeholder="name@college.edu" required />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-department">Branch / Dept.</label>
+                            <input type="text" id="reg-department" placeholder="e.g., CSE, ECE, ME" />
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-section">Class / Section</label>
+                            <input type="text" id="reg-section" placeholder="e.g., CSE-3A" />
+                        </div>
+                    </div>
+                    <div class="form-group" id="reg-semester-group">
+                        <label for="reg-semester">Semester</label>
+                        <select id="reg-semester">
+                            <option value="1st Sem">1st Semester</option>
+                            <option value="2nd Sem">2nd Semester</option>
+                            <option value="3rd Sem" selected>3rd Semester</option>
+                            <option value="4th Sem">4th Semester</option>
+                            <option value="5th Sem">5th Semester</option>
+                            <option value="6th Sem">6th Semester</option>
+                            <option value="7th Sem">7th Semester</option>
+                            <option value="8th Sem">8th Semester</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden" id="reg-employee-group">
+                        <label for="reg-employee-id">Employee / Faculty ID</label>
+                        <input type="text" id="reg-employee-id" placeholder="e.g., FAC-204" />
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Create Password</label>
+                        <input type="password" id="reg-password" placeholder="At least 6 characters" required minlength="6" />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="btn-register-submit">
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="auth-switch">
+                    <span id="auth-switch-text">New to CampusFlow?</span>
+                    <button type="button" class="link-btn" id="btn-toggle-auth-mode">Create an account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         MAIN APPLICATION SHELL
+         ================================================================ -->
+    <div id="app-shell" class="app-shell hidden">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                        <path d="M8 14h2v2H8zM14 14h2v2h-2z"></path>
+                    </svg>
+                </div>
+                <div class="sidebar-brand-text">
+                    <div class="brand-name">CampusFlow</div>
+                    <div class="brand-sub" id="sidebar-role-label">Student Portal</div>
+                </div>
+                <button type="button" class="icon-btn mobile-only" id="btn-close-sidebar" aria-label="Close sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <button type="button" class="nav-item active" data-view="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button type="button" class="nav-item" data-view="timetable">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>Timetable</span>
+                </button>
+                <button type="button" class="nav-item" data-view="reminders">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span>Reminders</span>
+                    <span class="nav-badge hidden" id="nav-reminder-badge">0</span>
+                </button>
+                <button type="button" class="nav-item" data-view="tasks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                    <span>Tasks</span>
+                    <span class="nav-badge badge-purple hidden" id="nav-tasks-badge">0</span>
+                </button>
+                <button type="button" class="nav-item" data-view="calendar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path></svg>
+                    <span>Calendar</span>
+                </button>
+                <button type="button" class="nav-item" data-view="reports">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Reports</span>
+                </button>
+                <button type="button" class="nav-item hidden" data-view="teacher" id="nav-teacher-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h20v14H2z"></path><path d="M8 21h8M12 17v4"></path></svg>
+                    <span>Teacher Hub</span>
+                </button>
+                <button type="button" class="nav-item" data-view="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <span>Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-mini-card">
+                    <div class="user-avatar" id="sidebar-avatar">S</div>
+                    <div class="user-mini-info">
+                        <div class="user-mini-name" id="sidebar-user-name">User</div>
+                        <div class="user-mini-meta" id="sidebar-user-meta">Section</div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-ghost btn-block btn-sm" id="btn-logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Top Navigation Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="icon-btn mobile-only" id="btn-open-sidebar" aria-label="Open menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <div>
+                        <h1 class="page-title" id="page-title">Dashboard</h1>
+                        <p class="page-subtitle" id="page-subtitle">Your live engineering schedule and progress</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="live-clock-pill" title="Live system clock">
+                        <span class="clock-dot"></span>
+                        <span id="topbar-clock" class="mono">--:--:--</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm hide-xs" id="btn-quick-upload">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>Upload OCR</span>
+                    </button>
+                    <button type="button" class="icon-btn notif-btn" id="btn-open-notifs" aria-label="Notifications">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span class="notif-dot hidden" id="topbar-notif-dot"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Active Reminder Alert Banner (appears when a lecture/task reminder fires) -->
+            <div id="live-reminder-banner" class="reminder-banner hidden" role="alert">
+                <div class="reminder-banner-left">
+                    <div class="reminder-bell-anim">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    </div>
+                    <div>
+                        <div class="reminder-banner-title" id="rem-banner-title">Upcoming Lecture</div>
+                        <div class="reminder-banner-msg" id="rem-banner-msg">Starting soon...</div>
+                    </div>
+                </div>
+                <div class="reminder-banner-actions">
+                    <span class="snooze-label">Snooze:</span>
+                    <button type="button" class="btn btn-light btn-xs" data-snooze="5">5m</button>
+                    <button type="button" class="btn btn-light btn-xs" data-snooze="10">10m</button>
+                    <button type="button" class="btn btn-light btn-xs" data-snooze="15">15m</button>
+                    <button type="button" class="btn btn-dark-ghost btn-xs" id="btn-dismiss-banner">Dismiss</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Views Container -->
+            <main class="content-area">
+                <section id="view-dashboard" class="view-section active"></section>
+                <section id="view-timetable" class="view-section"></section>
+                <section id="view-reminders" class="view-section"></section>
+                <section id="view-tasks" class="view-section"></section>
+                <section id="view-calendar" class="view-section"></section>
+                <section id="view-reports" class="view-section"></section>
+                <section id="view-teacher" class="view-section"></section>
+                <section id="view-settings" class="view-section"></section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Notification Slide-Over Drawer -->
+    <div id="notif-drawer-backdrop" class="drawer-backdrop hidden"></div>
+    <aside id="notif-drawer" class="notif-drawer hidden" aria-label="Notifications panel">
+        <div class="drawer-header">
+            <div>
+                <h3>Notifications &amp; Alerts</h3>
+                <span class="muted small" id="notif-drawer-subtitle">0 unread updates</span>
+            </div>
+            <div class="flex-row gap-8">
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-mark-all-read">Mark all read</button>
+                <button type="button" class="icon-btn" id="btn-close-notifs" aria-label="Close notifications">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+        <div class="drawer-body" id="notif-drawer-list"></div>
+    </aside>
+
+    <!-- Reusable Modal Container -->
+    <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card" id="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal</h3>
+                <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Close dialog">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Stack -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Application Scripts (Clean modular order, zero build step!) -->
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/ocr.js"></script>
+    <script src="js/reminders.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/timetable.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/teacher.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
